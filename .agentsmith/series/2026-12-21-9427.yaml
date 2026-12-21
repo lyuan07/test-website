@@ -1,0 +1,20 @@
+ticket: github-32
+ticket_pinned_whole: false
+specs:
+- 2026-12-21-9427a
+series_repos:
+- test-website
+revisions:
+- number: 1
+  cause: initial derivation
+  at: 2026-12-21T22:06:13.4597168+00:00
+carried:
+- segment: 1
+  spec: 2026-12-21-9427a
+discarded: []
+unaccounted: []
+shared: []
+discarded_contexts: []
+handback_readings: []
+handback_taken: 0
+ticket_fingerprint: 8c75f55ac25280c0c66560d31be8eb4e31093f019ec401986759cf369c671797
