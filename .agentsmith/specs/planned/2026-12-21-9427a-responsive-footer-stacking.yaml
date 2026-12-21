@@ -1,0 +1,30 @@
+spec: 2026-12-21-9427a
+goal: The existing footer adapts to small screens with focused regression coverage while preserving its desktop layout.
+repos:
+- test-website
+scope:
+  in: Ticket 32, segment(s) 1 — carried verbatim in 2026-12-21-9427a-responsive-footer-stacking.md
+decisions:
+- key: Derived from ticket 32 by Agent Taro. The verbatim naming rules, forbidden APIs and code templates this spec must honour are carried byte-identical in 2026-12-21-9427a-responsive-footer-stacking.md — read it, never a summary of it.
+steps:
+- id: layout
+  action: Apply the responsive footer adjustment through the existing stylesheet while preserving the markup and desktop rules.
+- id: regression
+  action: Add focused regression coverage for the mobile layout, breakpoint boundary, and preserved desktop behavior without weakening existing tests.
+- id: verification
+  action: Run python3 -m unittest discover -s tests -v and resolve any failures.
+- id: review
+  action: Prepare a draft PR within the delivery constraints carried by this spec.
+done:
+- At viewport widths of 480px and below, the footer displays its logo above its tagline, with both left aligned and a 12px gap.
+- Above 480px, the footer retains its existing horizontal layout, space-between justification, and centered cross-axis alignment.
+- The branch diff changes only site/styles.css and tests; site/index.html is unchanged.
+- The tests include focused regression coverage for the responsive footer requirements and preserve all existing test assertions.
+- python3 -m unittest discover -s tests -v exits successfully.
+facts:
+- claim: site/styles.css defines the footer as a flex container with space-between justification and centered cross-axis alignment; its existing media query has an 860px maximum width.
+  evidence: "[L3] default: the derivation ran 'read site/styles.css' exited 0"
+- claim: tests/test_site.py uses unittest and reads the site's HTML and CSS directly for assertions.
+  evidence: "[L4] default: the derivation ran 'read tests/test_site.py' exited 0"
+- claim: site/index.html places the footer logo before the tagline as sibling elements.
+  evidence: "[L5] default: the derivation ran 'read site/index.html' exited 0"
