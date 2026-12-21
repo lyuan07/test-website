@@ -21,3 +21,8 @@ gate: project
 quality:
   principles: [small-changes, regression-tests, no-secrets]
   scope: "Keep the fixture dependency-free and synthetic."
+
+state:
+  done:
+    2026-12-21-8e3fa: "The footer displays the requested tagline with its branding preserved and focused regression coverage passing. -> .agentsmith/specs/done/2026-12-21-8e3fa-update-footer-tagline.yaml"
+  active: {}
