@@ -79,6 +79,55 @@ class TestWebsiteTests(unittest.TestCase):
         self.assertRegex(rule.group(1), r"(?:^|;)\s*width:\s*100%;")
         self.assertRegex(rule.group(1), r"(?:^|;)\s*height:\s*auto;")
 
+    def test_footer_stacks_only_at_480px_and_below(self):
+        media_rules = re.findall(
+            r"@media\s*\(([^)]+)\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}",
+            CSS,
+        )
+        footer_overrides = []
+        for condition, body in media_rules:
+            footer = re.search(r"(?:^|\})\s*footer\s*\{([^}]+)\}", body)
+            if footer is not None:
+                footer_overrides.append((condition, footer.group(1)))
+
+        self.assertEqual(len(footer_overrides), 1)
+        condition, declarations = footer_overrides[0]
+        # max-width is inclusive: 480px matches, while 481px does not.
+        self.assertRegex(condition, r"^\s*max-width:\s*480px\s*$")
+        for property_name, value in (
+            ("flex-direction", "column"),
+            ("align-items", "flex-start"),
+            ("gap", "12px"),
+        ):
+            with self.subTest(property=property_name):
+                self.assertRegex(
+                    declarations,
+                    rf"(?:^|;)\s*{property_name}:\s*{value}\s*;",
+                )
+
+    def test_footer_preserves_horizontal_desktop_layout(self):
+        base_css = CSS.split("@media", 1)[0]
+        footer = re.search(r"(?:^|\})\s*footer\s*\{([^}]+)\}", base_css)
+        self.assertIsNotNone(footer)
+        declarations = dict(
+            (name.strip(), value.strip())
+            for name, value in re.findall(r"([\w-]+)\s*:\s*([^;]+);", footer.group(1))
+        )
+        self.assertEqual(declarations.get("display"), "flex")
+        self.assertEqual(declarations.get("flex-direction", "row"), "row")
+        self.assertEqual(declarations.get("justify-content"), "space-between")
+        self.assertEqual(declarations.get("align-items"), "center")
+
+    def test_footer_logo_precedes_tagline(self):
+        self.assertRegex(
+            HTML,
+            re.compile(
+                r'<footer\b[^>]*>\s*<a\b[^>]*class="logo"[^>]*>.*?</a>'
+                r'\s*<span>Make work feel lighter\.</span>\s*</footer>',
+                re.S,
+            ),
+        )
+
     def test_page_has_accessible_structure(self):
         self.assertIn("<nav", HTML)
         self.assertIn("<main", HTML)
