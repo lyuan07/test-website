@@ -6,3 +6,4 @@
 - [ticket-16](ticket-16.md) (project, unconfirmed) — change the header text — last green run 2026-11-24T22-19-35-6f6b
 - [ticket-18](ticket-18.md) (project, unconfirmed) — change the header text — last green run 2026-11-24T22-32-42-5f04
 - [ticket-20](ticket-20.md) (project, unconfirmed) — change content of header paragraph — last green run 2026-11-24T22-40-40-6c6e
+- [ticket-32](ticket-32.md) (project) — Stack footer items on small screens — last green run 2026-12-21T22-05-08-af25
