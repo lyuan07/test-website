@@ -1,0 +1,6 @@
+run: 2026-12-21T21-58-15-ae29
+decisions:
+  - category: Implementation
+    chose: "**Focused anchor regression**: Follow the existing local HTMLParser test pattern to verify the Customers navigation destination, count matching IDs across all elements, and identify the existing trust section while preserving every existing assertion."
+  - category: Tooling
+    chose: "**Draft PR publication blocked**: Commit f96b1fd contains the validated change, but pushing failed because GitHub authentication is unavailable; existing draft PR #31 does not yet contain this commit, and no merge or deployment was attempted."
