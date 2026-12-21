@@ -79,6 +79,52 @@ class TestWebsiteTests(unittest.TestCase):
         self.assertRegex(rule.group(1), r"(?:^|;)\s*width:\s*100%;")
         self.assertRegex(rule.group(1), r"(?:^|;)\s*height:\s*auto;")
 
+    def test_customers_navigation_targets_unique_trust_section(self):
+        class NavigationParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.elements = []
+                self.nav_links = []
+                self.in_nav = False
+                self.link = None
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                self.elements.append((tag, attrs))
+                if tag == "nav":
+                    self.in_nav = True
+                elif tag == "a" and self.in_nav:
+                    self.link = [attrs, ""]
+
+            def handle_data(self, data):
+                if self.link is not None:
+                    self.link[1] += data
+
+            def handle_endtag(self, tag):
+                if tag == "a" and self.link is not None:
+                    self.nav_links.append(self.link)
+                    self.link = None
+                elif tag == "nav":
+                    self.in_nav = False
+
+        parser = NavigationParser()
+        parser.feed(HTML)
+        destinations = [
+            attrs.get("href")
+            for attrs, text in parser.nav_links
+            if text.strip() == "Customers"
+        ]
+        self.assertEqual(destinations, ["#customers"])
+        targets = [
+            (tag, attrs)
+            for tag, attrs in parser.elements
+            if attrs.get("id") == destinations[0][1:]
+        ]
+        self.assertEqual(len(targets), 1)
+        tag, attrs = targets[0]
+        self.assertEqual(tag, "section")
+        self.assertEqual(set(attrs.get("class", "").split()), {"trust", "shell"})
+
     def test_page_has_accessible_structure(self):
         self.assertIn("<nav", HTML)
         self.assertIn("<main", HTML)
