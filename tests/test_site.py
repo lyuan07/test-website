@@ -79,6 +79,35 @@ class TestWebsiteTests(unittest.TestCase):
         self.assertRegex(rule.group(1), r"(?:^|;)\s*width:\s*100%;")
         self.assertRegex(rule.group(1), r"(?:^|;)\s*height:\s*auto;")
 
+    def test_feature_icons_are_hidden_from_screen_readers(self):
+        class FeatureIconParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.feature_grid_depth = 0
+                self.icons = []
+
+            def handle_starttag(self, tag, attrs):
+                attributes = dict(attrs)
+                classes = attributes.get("class", "").split()
+                if self.feature_grid_depth:
+                    if "icon" in classes:
+                        self.icons.append(attributes)
+                    if tag == "div":
+                        self.feature_grid_depth += 1
+                elif tag == "div" and "feature-grid" in classes:
+                    self.feature_grid_depth = 1
+
+            def handle_endtag(self, tag):
+                if tag == "div" and self.feature_grid_depth:
+                    self.feature_grid_depth -= 1
+
+        parser = FeatureIconParser()
+        parser.feed(HTML)
+        self.assertEqual(len(parser.icons), 3)
+        for index, icon in enumerate(parser.icons):
+            with self.subTest(icon=index):
+                self.assertEqual(icon.get("aria-hidden"), "true")
+
     def test_page_has_accessible_structure(self):
         self.assertIn("<nav", HTML)
         self.assertIn("<main", HTML)
