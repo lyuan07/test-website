@@ -1,0 +1,45 @@
+spec: 2026-12-21-727fa
+goal: The three decorative feature icons are hidden from screen readers while the visible page remains unchanged.
+repos:
+- test-website
+scope:
+  in: Ticket 36, segment(s) 1 — carried verbatim in 2026-12-21-727fa-hide-decorative-feature-icons.md
+decisions:
+- key: Derived from ticket 36 by Agent Taro. The verbatim naming rules, forbidden APIs and code templates this spec must honour are carried byte-identical in 2026-12-21-727fa-hide-decorative-feature-icons.md — read it, never a summary of it.
+steps:
+- id: attributes
+  action: Apply the accessibility attribute to the existing feature icons while preserving their content and surrounding markup.
+- id: regression
+  action: Add focused coverage for all three icons using the existing test conventions, retaining existing assertions.
+- id: validation
+  action: Run the required unittest discovery command and resolve any failures within the permitted scope.
+- id: review
+  action: Prepare a draft pull request describing the change and validation results.
+done:
+- The production diff contains only three aria-hidden="true" additions to the existing .feature-grid .icon elements in site/index.html; their symbols and all other markup and styles remain unchanged.
+- A focused regression test asserts that exactly three feature-grid icons exist and each has aria-hidden="true", with all existing tests and assertions retained.
+- Changed files are limited to site/index.html and files under tests/.
+- python3 -m unittest discover -s tests -v exits successfully.
+facts:
+- claim: site/index.html contains three icon divs inside the feature grid, each followed by a heading and paragraph, and none currently has an aria-hidden attribute.
+  evidence: "[L3] default: the derivation ran 'read site/index.html' exited 0"
+- claim: tests/test_site.py uses unittest, reads the site HTML and CSS, and already uses HTMLParser for markup assertions.
+  evidence: "[L4] default: the derivation ran 'read tests/test_site.py' exited 0"
+outcome:
+  run: 2026-12-21T22-18-49-6727
+  delivered: |-
+    ## What this spec delivers
+
+    **default**
+    - [x] The production diff contains only three aria-hidden="true" additions to the existing .feature-grid .icon elements in site/index.html; their symbols and all other markup and styles remain unchanged. — `site/index.html`
+    - [x] A focused regression test asserts that exactly three feature-grid icons exist and each has aria-hidden="true", with all existing tests and assertions retained. — `tests/test_site.py`
+    - [x] Changed files are limited to site/index.html and files under tests/. — `site/index.html; tests/test_site.py`
+    - [x] python3 -m unittest discover -s tests -v exits successfully. — verified by command
+  hand_forward:
+    renamed: []
+    moved: []
+    persisted:
+    - "Commit 043a573 removes the three branch-added .agentsmith files; the committed diff against origin/main contains only site/index.html and tests/test_site.py."
+    - "The accepted three aria-hidden=\"true\" additions and focused regression test remain intact."
+    deviations:
+    - "Removed the branch-added series/spec metadata as explicitly required by the repair request to satisfy the changed-file restriction."
