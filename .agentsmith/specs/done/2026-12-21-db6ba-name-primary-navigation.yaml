@@ -1,0 +1,44 @@
+spec: 2026-12-21-db6ba
+goal: The existing navigation has its required accessible name and focused regression coverage.
+repos:
+- test-website
+scope:
+  in: Ticket 26, segment(s) 1 — carried verbatim in 2026-12-21-db6ba-name-primary-navigation.md
+decisions:
+- key: Derived from ticket 26 by Agent Taro. The verbatim naming rules, forbidden APIs and code templates this spec must honour are carried byte-identical in 2026-12-21-db6ba-name-primary-navigation.md — read it, never a summary of it.
+steps:
+- id: navigation
+  action: Apply the required accessible name to the existing navigation while preserving its content and presentation.
+- id: regression
+  action: Add a focused navigation regression test using the existing unittest conventions.
+- id: validation
+  action: Run the required test command and review the diff for scope and preservation of existing assertions.
+done:
+- site/index.html contains exactly one nav element with aria-label="Primary"; its existing text, links, classes and contents remain unchanged.
+- A focused regression test in tests verifies the navigation count and accessible name, and existing tests and assertions remain intact.
+- The branch diff changes only site/index.html and files under tests.
+- python3 -m unittest discover -s tests -v exits 0.
+facts:
+- claim: site/index.html contains one nav element with class="nav shell" and no aria-label attribute.
+  evidence: "[L3] default: the derivation ran 'read site/index.html' exited 0"
+- claim: tests/test_site.py uses unittest, imports HTMLParser and checks navigation presence in its accessible-structure test.
+  evidence: "[L4] default: the derivation ran 'read tests/test_site.py' exited 0"
+outcome:
+  run: 2026-12-21T21-45-23-a6d7
+  delivered: |-
+    ## What this spec delivers
+
+    **default**
+    - [x] site/index.html contains exactly one nav element with aria-label="Primary"; its existing text, links, classes and contents remain unchanged. — `site/index.html; <[Nn][Aa][Vv]([[:space:]/>]|$)`
+    - [x] A focused regression test in tests verifies the navigation count and accessible name, and existing tests and assertions remain intact. — `tests/test_site.py`
+    - [x] The branch diff changes only site/index.html and files under tests. — `site/index.html; tests/test_site.py`
+    - [x] python3 -m unittest discover -s tests -v exits 0. — verified by command
+  hand_forward:
+    renamed: []
+    moved: []
+    persisted:
+    - "site/index.html retains the sole existing nav with aria-label=\"Primary\"."
+    - "tests/test_site.py retains the focused navigation regression and all existing assertions."
+    - "Commit 0b4118e removes the four branch-added .agentsmith files; the committed branch diff contains only site/index.html and tests/test_site.py."
+    deviations:
+    - "Removed the four out-of-scope metadata additions as required by the repair request, preserving baseline .agentsmith files."

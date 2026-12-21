@@ -79,6 +79,21 @@ class TestWebsiteTests(unittest.TestCase):
         self.assertRegex(rule.group(1), r"(?:^|;)\s*width:\s*100%;")
         self.assertRegex(rule.group(1), r"(?:^|;)\s*height:\s*auto;")
 
+    def test_navigation_has_primary_accessible_name(self):
+        class NavigationParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.navigations = []
+
+            def handle_starttag(self, tag, attrs):
+                if tag == "nav":
+                    self.navigations.append(dict(attrs))
+
+        parser = NavigationParser()
+        parser.feed(HTML)
+        self.assertEqual(len(parser.navigations), 1)
+        self.assertEqual(parser.navigations[0].get("aria-label"), "Primary")
+
     def test_page_has_accessible_structure(self):
         self.assertIn("<nav", HTML)
         self.assertIn("<main", HTML)
