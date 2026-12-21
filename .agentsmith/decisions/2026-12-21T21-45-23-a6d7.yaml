@@ -1,0 +1,4 @@
+run: 2026-12-21T21-45-23-a6d7
+decisions:
+  - category: Implementation
+    chose: "**Navigation regression**: Follow the existing nested HTMLParser convention to count all nav elements and assert the sole navigation has aria-label=\"Primary\", retaining every existing test and assertion."
