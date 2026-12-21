@@ -79,6 +79,17 @@ class TestWebsiteTests(unittest.TestCase):
         self.assertRegex(rule.group(1), r"(?:^|;)\s*width:\s*100%;")
         self.assertRegex(rule.group(1), r"(?:^|;)\s*height:\s*auto;")
 
+    def test_footer_tagline_preserves_logo_and_link(self):
+        footer = re.search(r"<footer\b[^>]*>(.*?)</footer>", HTML, re.S)
+        self.assertIsNotNone(footer)
+        footer_html = footer.group(1)
+        self.assertIn("<span>Keep every project on track.</span>", footer_html)
+        self.assertNotIn("Make work feel lighter.", footer_html)
+        self.assertIn(
+            '<a class="logo" href="#"><span class="logo-mark">T</span> Test Website</a>',
+            footer_html,
+        )
+
     def test_page_has_accessible_structure(self):
         self.assertIn("<nav", HTML)
         self.assertIn("<main", HTML)
