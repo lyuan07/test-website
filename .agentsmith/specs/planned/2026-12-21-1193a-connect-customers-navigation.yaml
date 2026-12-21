@@ -1,0 +1,30 @@
+spec: 2026-12-21-1193a
+goal: The existing Customers navigation link resolves to the customer trust section through a unique anchor.
+repos:
+- test-website
+scope:
+  in: Ticket 30, segment(s) 1 — carried verbatim in 2026-12-21-1193a-connect-customers-navigation.md
+decisions:
+- key: Derived from ticket 30 by Agent Taro. The verbatim naming rules, forbidden APIs and code templates this spec must honour are carried byte-identical in 2026-12-21-1193a-connect-customers-navigation.md — read it, never a summary of it.
+steps:
+- id: anchor
+  action: Add the missing anchor to the existing trust section while preserving its content and presentation.
+- id: regression
+  action: Add a focused regression test covering the navigation destination, target section and anchor uniqueness without changing existing assertions.
+- id: validation
+  action: Run the required unittest discovery command and inspect the diff for scope and preservation.
+- id: delivery
+  action: Create a draft pull request after validation and honor the carried publication restrictions.
+done:
+- In site/index.html, exactly one element has the customers ID, that element is the existing trust section, and the existing Customers navigation link targets it.
+- The production diff contains only the anchor addition in site/index.html; existing copy, links and styles are preserved.
+- A focused regression test in tests verifies the Customers link targets the trust section and that its target ID occurs on exactly one element; existing tests and assertions remain intact.
+- python3 -m unittest discover -s tests -v exits 0.
+- Changed repository files are limited to site/index.html and tests.
+facts:
+- claim: 'site/index.html contains a Customers navigation link targeting #customers and an existing trust section without an ID.'
+  evidence: "[L3] default: the derivation ran 'read site/index.html' exited 0"
+- claim: The trust section already contains the customer names and uses the trust and shell classes.
+  evidence: "[L3] default: the derivation ran 'read site/index.html' exited 0"
+- claim: tests/test_site.py uses unittest, reads the site HTML and CSS, and already uses HTMLParser for a regression test.
+  evidence: "[L4] default: the derivation ran 'read tests/test_site.py' exited 0"
